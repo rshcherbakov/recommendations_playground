@@ -1,0 +1,49 @@
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retail_recomendation_baseline"
+version = "0.1.0"
+description = "baseline for recomendations"
+
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.13"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "scipy",
+    "matplotlib",
+    "seaborn",
+    "jupyter",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",  # замена black и flake8
+]
+docs = [
+    "sphinx",
+]
+
+[tool.ruff]
+select = [
+    "E",  #  (flake8)
+    "F",  # (pyflakes)
+    "I",  # (isort)
+    "B",  # flake8-builtins
+    "C4", # flake8-comprehensions
+]
+ignore = ["E501"]
+
+target-version = "py313"
+
+[tool.ruff.isort]
+combine-as-imports = true
+
+[tool.ruff.pyupgrade]
+keep-runtime-typing = true
